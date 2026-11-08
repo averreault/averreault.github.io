@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Projects | Alan Verreault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- D3 library -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="current">My Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- h2 is smaller than the h1 on the home page -->
+    <h2>My Projects</h2>
+    <p>
+      These are a few projects from my data science and business classes. Some I
+      did on my own and some with a team, but they all come back to the same
+      question: how can data help someone make a better decision?
+    </p>
+
+    <section>
+      <h3>Data-Driven Real Estate Forecasting</h3>
+      <p>
+        For this solo project, I tried to predict median home sale prices five
+        years into the future for the four US Census regions: the West, South,
+        Midwest, and Northeast. I used US Census Bureau data and focused on median
+        sale prices, because the median isn't skewed by a few extremely expensive
+        homes, and closed sales show what buyers actually paid rather than what
+        sellers were asking.
+      </p>
+      <img src="images/housing-regression.jpg" alt="Scatter plot of median home prices by region from 1988 to 2023 with linear regression trend lines">
+      <figcaption>My original linear regression model, trained on data from 1988 to 2023</figcaption>
+      <p>
+        My first model, a linear regression trained on data going back to 1988,
+        badly underestimated 2024 prices. Prices have climbed much faster since
+        the 2008 recession, and the older data was dragging the trend line down.
+        When I retrained the model on only post-recession data (2011 onward), the
+        average error across the four regions dropped from 39.30% to 27.07%. The
+        chart below compares both models to the actual 2024 prices.
+      </p>
+      <div id="chart"></div>
+      <p>
+        The project also taught me the limits of a simple model. Linear
+        regression assumes steady growth, but housing markets are cyclical, the
+        data wasn't adjusted for inflation, and outside factors like employment,
+        housing inventory, and crises all play a role.
+      </p>
+      <p><a href="files/real-estate-forecasting.pdf" target="_blank">View the full presentation (PDF)</a></p>
+    </section>
+
+    <section>
+      <h3>Team Strategy and Consulting Projects</h3>
+      <p>
+        In my international business courses and through Northeastern Young
+        Entrepreneurs, I've worked on teams to help real companies make strategic
+        decisions. These projects combined market research, competitor analysis,
+        and financial reasoning:
+      </p>
+      <ul>
+        <li><strong>Cerity Partners:</strong> compared India and Australia as
+          expansion markets for a US wealth management firm, and recommended
+          entering Australia by acquiring an established mid-sized firm.
+          <a href="files/cerity-partners-report.pdf" target="_blank">Read the report (PDF)</a></li>
+        <li><strong>Mangimi Leone:</strong> built a market entry strategy for a
+          Sicilian animal feed maker entering the UAE. We recommended launching
+          premium horse feed through a local distributor in Year 1, then using
+          that revenue to fund research and a pilot for scientifically formulated
+          camel feed in Year 2.
+          <a href="files/mangimi-leone-deck.pdf" target="_blank">View the deck</a> or
+          <a href="files/mangimi-leone-report.pdf" target="_blank">read the report</a> (PDFs)</li>
+        <li><strong>Pop Specs:</strong> pitched a US launch for a UK eyewear
+          brand, choosing Miami's Wynwood district over New York and Los Angeles
+          and modeling the price per pair needed to break even.
+          <a href="files/pop-specs-pitch-deck.pdf" target="_blank">View the pitch deck (PDF)</a></li>
+        <li><strong>Synapto (NYE Consulting Program):</strong> advised a UK
+          payments startup on which software platforms to pitch its embedded
+          payments product to. We screened UK marketplaces against Synapto's
+          requirements, scored the finalists, and recommended YunoJuno, Vinterior,
+          and Togather. I led the risks and mitigations section.
+          <a href="files/synapto-final-deck.pdf" target="_blank">View the final deck (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Alan Verreault</p>
+  </footer>
+
+  <script src="chart.js"></script>
+</body>
+</html>
