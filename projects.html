@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Alan Verreault</title>
-  <meta name="description" content="Selected strategy, consulting, and data science projects by Alan Verreault.">
+  <meta name="description" content="Products, data science, strategy, and consulting projects by Alan Verreault.">
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
@@ -22,74 +22,124 @@
   </nav>
 
   <main>
-    <h2>Selected Projects</h2>
+    <h2>Projects</h2>
     <p>
-      Strategy, consulting, and analytics work for real companies and real data.
-      Each project includes the original deliverable.
+      Products I have built, data and machine learning work, and strategy and
+      consulting engagements for real companies. Where a deliverable can be
+      shared, it is included.
     </p>
 
-    <!-- ===== Featured: SCI ===== -->
-    <section class="featured">
-      <p class="meta">AI product strategy &middot; Team of 4 &middot; Nov 2026</p>
-      <h3>Willow &amp; Rowan: AI-Enabled Planning for Service Corporation International</h3>
+    <p class="jump">
+      <a href="#builds">Products</a>
+      <a href="#data">Data &amp; ML</a>
+      <a href="#strategy">Innovation strategy</a>
+      <a href="#consulting">Client consulting</a>
+      <a href="#market-entry">Market entry</a>
+      <a href="#research">Research</a>
+    </p>
+
+    <!-- =================== PRODUCTS =================== -->
+    <h2 class="group" id="builds">Products &amp; Builds</h2>
+
+    <section id="swapr">
+      <p class="meta">Software product &middot; Solo build with Claude Code</p>
+      <h3>Swapr</h3>
       <p>
-        Service Corporation International (SCI) is North America's largest
-        funeral and cemetery operator, with 1,985 locations and a $17.7B preneed
-        backlog. Our team pitched, in the format of a shareholder meeting, a
-        strategy to modernize how SCI serves families as cremation becomes the
-        norm, funeral director supply stagnates, and consumers increasingly expect
-        prices to be posted online.
+        Swapr is a swapping platform for consumable goods. People often own
+        bottles they no longer use, and there is no good way to trade them.
+        Swapr is built out for two categories, wine and scents. It uses data to
+        match people for trades and supports verified exchanges, and the engine
+        is category-agnostic, so new product types can plug in later.
       </p>
-      <h4>My role</h4>
       <p>
-        I led idea generation for the team. Drawing on Lemonade's model of using
-        AI to remove paperwork from insurance, I developed the core concept: AI
-        agents that let a shrinking workforce of funeral directors spend less
-        time on paperwork and more time on the empathy families need.
+        I built almost all of it myself with Claude Code, from the matching
+        logic to the web app. The repo is a TypeScript monorepo with a web app,
+        shared packages, a database layer, data scripts, and tests.
       </p>
-      <h4>The proposal</h4>
+      <p class="tags">Product design &middot; Full-stack development &middot; AI-assisted engineering &middot; Marketplace matching</p>
+      <p class="links">
+        <a href="https://swapr-henna.vercel.app/" target="_blank" rel="noopener">Live demo</a>
+        <a href="https://github.com/averreault/swapr" target="_blank" rel="noopener">Code on GitHub</a>
+      </p>
+    </section>
+
+    <section>
+      <p class="meta">Software product &middot; In progress &middot; Built with Claude Code</p>
+      <h3>Property Management Platform</h3>
+      <p>
+        Property management for a small developer and landlord often runs on
+        scattered notes, texts, and spreadsheets. I am building a modular
+        platform to replace that for my family's real estate ventures, with one
+        dashboard per venture so it can grow as the businesses expand.
+      </p>
+      <p>
+        The core is a per-property task list that fills automatically from
+        tenant request forms and recurring jobs, such as boiler inspections and
+        roof work, and also takes manual entries. Properties, units, and people
+        share one data model across ventures. Later phases add cost tracking,
+        tenant and owner accounts (each seeing only their own properties),
+        notices, and statements.
+      </p>
+      <p>
+        I wrote a specification first (a CLAUDE.md plus supporting docs) and am
+        building from it with Claude Code. Product decisions come from working
+        sessions with the people who will use it.
+      </p>
+      <p class="tags">Product scoping &middot; Data modeling &middot; Workflow design &middot; AI-assisted engineering &middot; Real users</p>
+    </section>
+
+    <!-- =================== DATA & ML =================== -->
+    <h2 class="group" id="data">Data Science &amp; Machine Learning</h2>
+
+    <section id="following-the-money">
+      <p class="meta">Data visualization &middot; Team of 3, with Linxuan Huang and Nathan Dougherty</p>
+      <h3>Following the Money: How Venture Capital Is Shifting Across Industries</h3>
+      <p>
+        We asked how venture money is divided across industries today compared
+        with a decade ago, and whether AI funding is concentrating in a few kinds
+        of companies. We compared 81,883 cleaned funding rounds from 2005&ndash;2014
+        with a 4,515-round sample of AI startups from 2021&ndash;2025, mapped 858
+        free-form category tags and 56 sector labels onto seven shared industry
+        groups, and adjusted every amount to 2025 dollars.
+      </p>
+      <p>The site has six interactive visualizations built with Altair and D3. Three findings stood out:</p>
       <ul>
-        <li><strong>Willow</strong>, a customer-facing AI agent, lets families
-          compare options and prices across every SCI brand, ask questions, and
-          save their wishes years before they are needed.</li>
-        <li><strong>Rowan</strong>, a director workspace, receives each saved plan
-          as a single case record and drafts routine paperwork for a director to
-          review and sign.</li>
-        <li>We estimated Rowan could return <strong>110&ndash;340 hours per
-          director per year</strong> (roughly 3&ndash;8 work weeks) to time with
-          families.</li>
+        <li>Twelve rounds of $1B or more make up <strong>12% of AI-era dollars</strong>, against 4% before.</li>
+        <li>Without those mega-rounds, core AI funding growth falls from <strong>21% to 3% a year</strong>.</li>
+        <li>The typical round is about <strong>four times larger</strong>, even after inflation.</li>
       </ul>
-      <h4>Approach</h4>
-      <p>
-        We used <strong>Blue Ocean Strategy</strong> to map the industry's value
-        curve and an Eliminate-Reduce-Raise-Create grid to design SCI's new one,
-        and <strong>Lean Startup</strong> principles to phase the rollout: Rowan
-        first to build director adoption, then Willow on top, with a measurable
-        go/no-go gate at each phase. We built a prototype of both products to
-        demonstrate the experience end to end (screens are in the deck).
+      <p>The site also spells out the limits of the comparison, since the two datasets cover different populations.</p>
+      <p class="tags">Data cleaning &amp; harmonization &middot; Interactive visualization &middot; Altair &middot; D3.js &middot; Analytical writing</p>
+      <p class="links">
+        <a href="https://averreault.github.io/ds4200_vc/" target="_blank" rel="noopener">Project site</a>
+        <a href="https://github.com/averreault/ds4200_vc" target="_blank" rel="noopener">Code on GitHub</a>
       </p>
-      <p class="tags">AI product strategy &middot; Blue Ocean Strategy &middot; Lean Startup &middot; Prototyping &middot; Executive pitch</p>
-      <div class="deck" data-dir="slides/sci" data-count="18" data-title="Willow &amp; Rowan pitch" data-pdf="files/sci-willow-rowan-pitch.pdf"></div>
     </section>
 
-    <!-- ===== Synapto ===== -->
     <section>
-      <p class="meta">Case competition &middot; London &middot; Team project</p>
-      <h3>Synapto: Partner Prioritization for an Embedded-Payments Startup</h3>
+      <p class="meta">Machine learning &middot; Logistic regression, MLP, and LSTM in PyTorch</p>
+      <h3>Corporate Bankruptcy Prediction with Deep Learning</h3>
       <p>
-        Synapto, a UK payments startup, needed to know which software platforms
-        to approach first with its embedded-payments product. We screened UK
-        online marketplaces against Synapto's requirements, scored the finalists,
-        and recommended YunoJuno, Vinterior, and Togather as priority targets.
-        I led the risk and mitigation analysis.
+        I compared three models for predicting corporate bankruptcy on the
+        Taiwanese Bankruptcy Prediction dataset (UCI), where bankrupt firms are
+        rare. For the LSTM, I split the 95 features into five ordered financial
+        category blocks and fed them in as sequence steps. I used a class weight
+        of 30 to match the imbalance ratio, tested other weights to confirm the
+        choice, and ran a threshold sensitivity analysis from 0.3 to 0.5 across
+        all three models. The LSTM reached the highest F1 at a 0.5 threshold.
       </p>
-      <p class="tags">Client consulting &middot; Market screening &middot; Scoring frameworks &middot; Risk analysis</p>
-      <div class="deck" data-dir="slides/synapto" data-count="24" data-title="Synapto final deck" data-pdf="files/synapto-final-deck.pdf"></div>
+      <p>
+        Two debugging lessons stood out. Validation loss spikes in the MLP came
+        from logit explosion in the forward pass, so gradient clipping alone did
+        not fix them. I also found data leakage: the imputer and variance filter
+        had been fit before the train/test split. I fixed the pipeline and
+        rewrote the report to match.
+      </p>
+      <p class="tags">PyTorch &middot; Class imbalance &middot; Model evaluation &middot; Sensitivity analysis &middot; Leakage detection</p>
     </section>
 
-    <!-- ===== Real estate ===== -->
     <section>
-      <p class="meta">Data science &middot; Individual project</p>
+      <p class="meta">Forecasting &middot; Individual project</p>
       <h3>Forecasting Regional US Home Prices</h3>
       <p>
         I built regression models to forecast median home sale prices five years
@@ -111,48 +161,172 @@
       <p>
         The project also clarified the limits of a linear approach: housing
         markets are cyclical, the series was not inflation-adjusted, and drivers
-        such as employment and inventory sit outside the model. These are the
-        next variables I would add.
+        such as employment and inventory sit outside the model.
       </p>
       <p class="tags">Regression &middot; Forecasting &middot; Model evaluation &middot; D3.js</p>
       <div class="deck" data-dir="slides/real-estate" data-count="14" data-title="Home price forecasting presentation" data-pdf="files/real-estate-forecasting.pdf"></div>
     </section>
 
-    <!-- ===== Market entry ===== -->
-    <section>
-      <p class="meta">Client consulting &middot; Team projects</p>
-      <h3>International Market Entry Strategies</h3>
+    <!-- =================== INNOVATION STRATEGY =================== -->
+    <h2 class="group" id="strategy">Innovation &amp; Digital Strategy</h2>
+
+    <section id="sci" class="featured">
+      <p class="meta">Board-style pitch &middot; Team lead, team of 4 &middot; Nov 2026</p>
+      <h3>Willow &amp; Rowan: Digital Transformation for Service Corporation International</h3>
       <p>
-        Three engagements recommending where and how a company should expand,
-        each combining market research, competitor analysis, and financial
-        reasoning.
+        Service Corporation International (SCI) is North America's largest
+        funeral and cemetery operator, with 1,985 locations and a $17.7B preneed
+        backlog, in an industry where pricing is opaque. Cremation is becoming
+        the norm, the supply of funeral directors is stagnating, and families
+        increasingly expect prices online.
       </p>
+      <h4>My role</h4>
+      <p>
+        I led the team and came up with the core idea. Inspired by Lemonade's
+        insurance model, I proposed transparent, comparable pricing delivered
+        through AI agents, so a shrinking workforce of funeral directors can
+        spend less time on paperwork and more time on the empathy families need.
+      </p>
+      <h4>The proposal</h4>
       <ul>
-        <li><strong>Cerity Partners (wealth management), Nov 2024:</strong> led
-          the market entry analysis comparing India and Australia across
-          regulatory, competitive, and operational dimensions, and designed an
-          end-to-end entry plan (entry mode, staffing, localization). We
-          recommended entering Australia by acquiring an established mid-sized
-          firm and presented to executive stakeholders.
-          <a href="files/cerity-partners-report.pdf" target="_blank" rel="noopener">Report (PDF)</a></li>
-        <li><strong>Mangimi Leone (agribusiness), Sicily, Jul 2026:</strong>
-          delivered a UAE entry strategy for a Sicilian animal-feed producer and
-          presented it to a non-English-speaking client: launch premium horse feed
-          through a local distributor in Year 1, then reinvest that revenue in
-          R&amp;D and a pilot for camel feed, the long-term growth opportunity.
-          <a href="files/mangimi-leone-deck.pdf" target="_blank" rel="noopener">Deck</a> &middot;
-          <a href="files/mangimi-leone-report.pdf" target="_blank" rel="noopener">Report</a> (PDFs)</li>
-        <li><strong>Pop Specs (consumer retail), London:</strong> go-to-market
-          consulting project that pitched a US launch for
-          a UK eyewear brand, selecting Miami's Wynwood district over New York and
-          Los Angeles and modeling the price per pair required to break even.
-          <a href="files/pop-specs-pitch-deck.pdf" target="_blank" rel="noopener">Pitch deck (PDF)</a></li>
+        <li><strong>Willow</strong>, a client-facing AI agent, brings price
+          transparency to the industry: families compare options and prices
+          across every SCI brand, ask questions, and save their wishes years
+          before they are needed.</li>
+        <li><strong>Rowan</strong>, an internal assistant for funeral directors,
+          receives each saved plan as a single case record and drafts routine
+          paperwork for a director to review and sign.</li>
+        <li>We estimated Rowan could return <strong>110&ndash;340 hours per
+          director per year</strong> (roughly 3&ndash;8 work weeks) to time with
+          families.</li>
       </ul>
-      <p class="deck-label">Mangimi Leone: UAE entry deck</p>
+      <h4>Approach</h4>
+      <p>
+        We used <strong>Blue Ocean Strategy</strong> to find uncontested space,
+        mapping the industry's value curve and designing SCI's new one with an
+        Eliminate-Reduce-Raise-Create grid, and <strong>Lean Startup</strong> to
+        phase the rollout: Rowan first to build director adoption, then Willow on
+        top, with a go/no-go gate at each phase. We presented the plan live to a
+        board-style audience under the line &ldquo;Trusted for generations. Ready
+        for the next one.&rdquo;
+      </p>
+      <p class="tags">Blue Ocean Strategy &middot; Lean Startup &middot; Business model design &middot; Team leadership &middot; Pitching</p>
+      <div class="deck" data-dir="slides/sci" data-count="18" data-title="Willow &amp; Rowan pitch" data-pdf="files/sci-willow-rowan-pitch.pdf"></div>
+    </section>
+
+    <!-- =================== CLIENT CONSULTING =================== -->
+    <h2 class="group" id="consulting">Client Consulting</h2>
+
+    <section id="synapto">
+      <p class="meta">Northeastern Young Entrepreneurs (NYE) Consulting &middot; London &middot; Team of 6</p>
+      <h3>Synapto: Platform Partnership Shortlist</h3>
+      <p>
+        Synapto is a UK fintech that offers marketplaces a cheaper alternative to
+        Stripe, with same-day Open Banking settlement and faster payouts. The
+        client needed to know which UK software marketplaces to approach first.
+      </p>
+      <p>
+        We built a scoring model from the client's criteria. Three were
+        mandatory: a marketplace model, UK operations, and codified payout terms.
+        Four were optional, including Stripe use and a revenue ceiling of £20M.
+        Weighted factors such as GMV, payment costs, and expressed pain points
+        drove the score, and we screened out platforms that failed a criterion.
+      </p>
+      <p>
+        The final shortlist ranked <strong>YunoJuno (7.7/10), Vinterior (7.3/10),
+        and Togather (6.3/10)</strong>. We delivered a report with a 44-source
+        appendix and a pitch deck. I owned Risks and Mitigations, flagging timing
+        pressure on Vinterior, which was nearing the revenue ceiling, and the
+        unconfirmed payment provider at Togather.
+      </p>
+      <p class="tags">Client scoping &middot; Scoring frameworks &middot; Desk research &middot; Risk analysis</p>
+      <div class="deck" data-dir="slides/synapto" data-count="24" data-title="Synapto final deck" data-pdf="files/synapto-final-deck.pdf"></div>
+    </section>
+
+    <!-- =================== MARKET ENTRY =================== -->
+    <h2 class="group" id="market-entry">Market Entry Strategy</h2>
+
+    <section>
+      <p class="meta">Consulting abroad &middot; Sicily &middot; Jul 2026</p>
+      <h3>Mangimi Leone: UAE Market Entry</h3>
+      <p>
+        Mangimi Leone is a Sicilian animal feed manufacturer weighing a move into
+        the UAE. I worked on whether to enter and how. I ran a customer value
+        proposition analysis and the 5C framework, then SWOT and PESTLE analyses
+        for Albania and the UAE, and built the market entry strategy and
+        execution plan from there.
+      </p>
+      <p>
+        The recommendation: treat <strong>camel feed as the long-term UAE
+        opportunity</strong> and use equine products to fund Year 1, with MEFCO
+        and HBA Equestrian as priority distributors. We presented it to a
+        non-English-speaking client as a written report and slide deck.
+      </p>
+      <p class="tags">Market entry strategy &middot; Framework analysis &middot; Distributor selection &middot; Report &amp; deck production</p>
       <div class="deck" data-dir="slides/mangimi" data-count="16" data-title="Mangimi Leone deck" data-pdf="files/mangimi-leone-deck.pdf"></div>
-      <p class="deck-label">Pop Specs: US launch pitch</p>
+      <p class="links"><a href="files/mangimi-leone-report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></p>
+    </section>
+
+    <section>
+      <p class="meta">Go-to-market strategy &middot; London</p>
+      <h3>Pop Specs: US Go-to-Market Strategy</h3>
+      <p>
+        Pop Specs is a British eyewear start-up planning a US launch. I produced
+        a pitch deck and a market entry report focused on Miami's Wynwood Arts
+        District.
+      </p>
+      <p>
+        The report argues for &ldquo;proposition translation, not
+        standardisation&rdquo;: Pop Specs' value propositions travel well as
+        ideas, but the way they are expressed is specific to the UK. Two findings
+        shaped the plan. US optician licensing adds cost and operational
+        complexity, and Florida requires licensed dispensing opticians. And Pop
+        Specs' 20-minute prescription turnaround stands out even more in the US,
+        where Warby Parker takes 7 to 10 days.
+      </p>
+      <p class="tags">Go-to-market strategy &middot; Competitive positioning &middot; Regulatory analysis &middot; Pitch design</p>
       <div class="deck" data-dir="slides/pop-specs" data-count="24" data-title="Pop Specs pitch deck" data-pdf="files/pop-specs-pitch-deck.pdf"></div>
-      <p class="tags">Market entry &middot; Competitive analysis &middot; Break-even modeling &middot; M&amp;A rationale</p>
+    </section>
+
+    <section>
+      <p class="meta">Strategy consulting &middot; Nov 2024</p>
+      <h3>Cerity Partners: Australia Market Entry</h3>
+      <p>
+        Cerity Partners is a US wealth management firm considering international
+        expansion. Our team compared India and Australia across regulatory,
+        competitive, and operational dimensions and recommended entering
+        Australia by acquiring an established mid-sized firm.
+      </p>
+      <p>
+        I owned much of the market entry strategy for bringing Cerity's model to
+        Australia, covering entry mode, staffing, localization, and how the firm
+        should execute after the acquisition. We presented the final
+        recommendation to executive stakeholders.
+      </p>
+      <p class="tags">Market selection &middot; Entry mode analysis &middot; Implementation planning &middot; Report writing</p>
+      <p class="links"><a href="files/cerity-partners-report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></p>
+    </section>
+
+    <!-- =================== RESEARCH =================== -->
+    <h2 class="group" id="research">Research</h2>
+
+    <section>
+      <p class="meta">Research paper &middot; McKinsey, BCG, and Bain</p>
+      <h3>SDG 13 and the Strategy Consulting Industry</h3>
+      <p>
+        This paper asks whether the major strategy consultancies have changed how
+        they approach climate action since the UN Sustainable Development Goals
+        launched in 2015. I used McKinsey as the main case, since it sets the
+        industry standard, traced how its mission statements and ESG work shifted
+        before and after 2015, then compared BCG and Bain to see whether the
+        pattern held.
+      </p>
+      <blockquote>
+        The shift is real but market-driven: genuine progress on SDG 13, and
+        still too weak for what 2030 demands.
+      </blockquote>
+      <p>The paper is written as a formal conference paper for a UN audience.</p>
+      <p class="tags">Strategic research &middot; Source synthesis &middot; Academic writing</p>
     </section>
   </main>
 
