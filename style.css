@@ -302,3 +302,18 @@ blockquote {
   font-size: 1.1rem;
 }
 section[id], h2[id] { scroll-margin-top: 20px; }
+
+/* ---------- Badges and notes ---------- */
+.badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #8a5a00;
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.note { font-size: 0.9rem; color: #5a6478; margin-top: -8px; }
