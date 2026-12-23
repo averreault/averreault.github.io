@@ -109,7 +109,7 @@ footer a { color: #ffffff; }
   margin-bottom: 40px;
 }
 
-.hero .profile-pic { margin: 0; flex-shrink: 0; width: 200px; }
+.hero .profile-pic { margin: 0; flex-shrink: 0; width: 200px; height: 200px; object-fit: cover; }
 .tagline { font-weight: 600; color: #c8102e; margin-top: 0; }
 
 .button {
@@ -159,3 +159,15 @@ footer a { color: #ffffff; }
   nav .brand { width: 100%; }
   section { padding: 20px; }
 }
+
+/* ---------- Experience entries ---------- */
+.role { margin-bottom: 22px; }
+.role:last-child { margin-bottom: 0; }
+.role-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.role .dates { color: #5a6478; font-size: 0.95rem; }
+.role ul { margin-top: 6px; }
