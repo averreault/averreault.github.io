@@ -171,3 +171,86 @@ footer a { color: #ffffff; }
 }
 .role .dates { color: #5a6478; font-size: 0.95rem; }
 .role ul { margin-top: 6px; }
+
+/* ---------- Slide viewers (see slides.js) ---------- */
+.deck { margin: 20px 0; }
+.deck-label { font-weight: 600; margin: 24px 0 0; }
+
+.deck-stage { position: relative; }
+
+.deck-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;           /* hide scrollbar (Firefox) */
+  border: 1px solid #e3e7ef;
+  background: #ffffff;
+  cursor: grab;
+  outline-offset: 3px;
+}
+.deck-track::-webkit-scrollbar { display: none; }
+.deck-track.dragging { scroll-snap-type: none; cursor: grabbing; }
+
+.deck-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  margin: 0;
+  scroll-snap-align: start;
+  user-select: none;
+}
+
+.deck-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(31, 42, 68, 0.75);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.deck-btn.prev { left: 10px; }
+.deck-btn.next { right: 10px; }
+.deck-btn:hover { background: #c8102e; }
+.deck-btn:disabled { opacity: 0; pointer-events: none; }
+
+.deck-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #5a6478;
+  padding-top: 8px;
+}
+.deck-actions { display: flex; gap: 16px; align-items: center; }
+.deck-fs {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #c8102e;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.deck:fullscreen {
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.deck:fullscreen .deck-track { border: none; background: #111; }
+.deck:fullscreen .deck-track img { height: calc(100vh - 70px); }
+.deck:fullscreen .deck-bar { color: #ccc; }
+
+@media (max-width: 640px) {
+  .deck-btn { width: 32px; height: 32px; font-size: 1.3rem; }
+}
