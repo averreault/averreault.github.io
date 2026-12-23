@@ -15,7 +15,8 @@ h1, h2, h3 {
 
 h1 { font-size: 2.6rem; margin-bottom: 0.3rem; }
 h2 { font-size: 1.8rem; }   /* smaller than the home page h1 */
-h3 { font-size: 1.3rem; }
+h3 { font-size: 1.3rem; margin-top: 0.2rem; }
+h4 { font-size: 1rem; margin: 1.2rem 0 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; color: #5a6478; }
 
 /* ---------- 2. Color scheme ---------- */
 /* navy #1f2a44 | red #c8102e | grey-blue #9aa5bd | pale #f2f5fa | white #ffffff */
@@ -43,6 +44,9 @@ nav a {
   text-decoration: none;
   font-weight: 600;
 }
+
+nav .brand { margin-right: auto; }
+nav .brand a { font-family: "Bitter", Georgia, serif; border-bottom: none; }
 
 nav a:hover,
 nav a.current {
@@ -96,3 +100,62 @@ footer {
 }
 
 footer a { color: #ffffff; }
+
+/* ---------- Home page hero ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+.hero .profile-pic { margin: 0; flex-shrink: 0; width: 200px; }
+.tagline { font-weight: 600; color: #c8102e; margin-top: 0; }
+
+.button {
+  display: inline-block;
+  padding: 8px 18px;
+  background-color: #1f2a44;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+.button:hover { background-color: #c8102e; color: #ffffff; }
+.button.secondary { background-color: transparent; color: #1f2a44; border: 2px solid #1f2a44; }
+.button.secondary:hover { background-color: #1f2a44; color: #ffffff; }
+
+.highlights li { margin-bottom: 8px; }
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.skills h4 { margin-top: 0; }
+.skills p { margin: 0; }
+
+/* ---------- Project cards ---------- */
+.meta {
+  font-size: 0.9rem;
+  color: #5a6478;
+  margin: 0;
+}
+
+.tags {
+  font-size: 0.9rem;
+  color: #5a6478;
+  border-top: 1px solid #e3e7ef;
+  padding-top: 12px;
+}
+
+.featured { border-left-color: #1f2a44; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .hero { flex-direction: column; text-align: center; }
+  nav ul { flex-wrap: wrap; gap: 14px; }
+  nav .brand { width: 100%; }
+  section { padding: 20px; }
+}
