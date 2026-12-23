@@ -1,6 +1,10 @@
 // Swipeable slide viewers.
 // Markup: <div class="deck" data-dir="slides/sci" data-count="18"
 //              data-title="..." data-pdf="files/x.pdf"></div>
+// Images are named 1.jpg, 2.jpg, ... in data-dir. Optional attributes:
+//   data-ext="webp"     image file extension (default jpg)
+//   data-ratio="16/9"   frame shape (default 16/9)
+//   data-noun="screenshot"  word used in labels (default slide)
 // Slides are pre-rendered images (see scripts/build-slides.sh).
 // Swipe on touch screens, drag the scroll area, use the arrow buttons, or
 // focus the viewer and press the left/right arrow keys.
@@ -9,12 +13,15 @@ document.querySelectorAll(".deck").forEach(deck => {
   const dir   = deck.dataset.dir;
   const count = Number(deck.dataset.count);
   const title = deck.dataset.title || "Slide";
+  const ext   = deck.dataset.ext || "jpg";
+  const ratio = deck.dataset.ratio || "16 / 9";
+  const noun  = deck.dataset.noun || "slide";
 
   deck.innerHTML = `
     <div class="deck-stage">
-      <div class="deck-track" tabindex="0" role="region" aria-label="${title} slides, use arrow keys to navigate"></div>
-      <button class="deck-btn prev" aria-label="Previous slide">&#8249;</button>
-      <button class="deck-btn next" aria-label="Next slide">&#8250;</button>
+      <div class="deck-track" tabindex="0" role="region" aria-label="${title}, use arrow keys to navigate"></div>
+      <button class="deck-btn prev" aria-label="Previous ${noun}">&#8249;</button>
+      <button class="deck-btn next" aria-label="Next ${noun}">&#8250;</button>
     </div>
     <div class="deck-bar">
       <span class="deck-count" aria-live="polite">1 / ${count}</span>
@@ -31,8 +38,9 @@ document.querySelectorAll(".deck").forEach(deck => {
 
   for (let i = 1; i <= count; i++) {
     const img = document.createElement("img");
-    img.src = `${dir}/${i}.jpg`;
-    img.alt = `${title}, slide ${i} of ${count}`;
+    img.src = `${dir}/${i}.${ext}`;
+    img.alt = `${title}, ${noun} ${i} of ${count}`;
+    img.style.aspectRatio = ratio;
     img.loading = i <= 2 ? "eager" : "lazy";
     img.draggable = false;
     track.appendChild(img);
