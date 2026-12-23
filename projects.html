@@ -3,92 +3,156 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Projects | Alan Verreault</title>
+  <title>Projects | Alan Verreault</title>
+  <meta name="description" content="Selected strategy, consulting, and data science projects by Alan Verreault.">
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <!-- D3 library -->
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
 
   <nav>
     <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html" class="current">My Projects</a></li>
+      <li class="brand"><a href="index.html">Alan Verreault</a></li>
+      <li><a href="index.html">About</a></li>
+      <li><a href="projects.html" class="current">Projects</a></li>
+      <li><a href="files/Alan_Verreault_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
 
   <main>
-    <!-- h2 is smaller than the h1 on the home page -->
-    <h2>My Projects</h2>
+    <h2>Selected Projects</h2>
     <p>
-      These are a few projects from my data science and business classes. Some I
-      did on my own and some with a team, but they all come back to the same
-      question: how can data help someone make a better decision?
+      Strategy, consulting, and analytics work for real companies and real data.
+      Each project includes the original deliverable.
     </p>
 
-    <section>
-      <h3>Data-Driven Real Estate Forecasting</h3>
+    <!-- ===== Featured: SCI ===== -->
+    <section class="featured">
+      <p class="meta">AI product strategy &middot; Team of 4 &middot; Nov 2026</p>
+      <h3>Willow &amp; Rowan: AI-Enabled Planning for Service Corporation International</h3>
       <p>
-        For this solo project, I tried to predict median home sale prices five
-        years into the future for the four US Census regions: the West, South,
-        Midwest, and Northeast. I used US Census Bureau data and focused on median
-        sale prices, because the median isn't skewed by a few extremely expensive
-        homes, and closed sales show what buyers actually paid rather than what
-        sellers were asking.
+        Service Corporation International (SCI) is North America's largest
+        funeral and cemetery operator, with 1,985 locations and a $17.7B preneed
+        backlog. Our team pitched, in the format of a shareholder meeting, a
+        strategy to modernize how SCI serves families as cremation becomes the
+        norm, funeral director supply stagnates, and consumers increasingly expect
+        prices to be posted online.
+      </p>
+      <h4>My role</h4>
+      <p>
+        I led idea generation for the team. Drawing on Lemonade's model of using
+        AI to remove paperwork from insurance, I developed the core concept: AI
+        agents that let a shrinking workforce of funeral directors spend less
+        time on paperwork and more time on the empathy families need.
+      </p>
+      <h4>The proposal</h4>
+      <ul>
+        <li><strong>Willow</strong>, a customer-facing AI agent, lets families
+          compare options and prices across every SCI brand, ask questions, and
+          save their wishes years before they are needed.</li>
+        <li><strong>Rowan</strong>, a director workspace, receives each saved plan
+          as a single case record and drafts routine paperwork for a director to
+          review and sign.</li>
+        <li>We estimated Rowan could return <strong>110&ndash;340 hours per
+          director per year</strong> (roughly 3&ndash;8 work weeks) to time with
+          families.</li>
+      </ul>
+      <h4>Approach</h4>
+      <p>
+        We used <strong>Blue Ocean Strategy</strong> to map the industry's value
+        curve and an Eliminate-Reduce-Raise-Create grid to design SCI's new one,
+        and <strong>Lean Startup</strong> principles to phase the rollout: Rowan
+        first to build director adoption, then Willow on top, with a measurable
+        go/no-go gate at each phase. We built a prototype of both products to
+        demonstrate the experience end to end (screens are in the deck).
+      </p>
+      <p class="tags">AI product strategy &middot; Blue Ocean Strategy &middot; Lean Startup &middot; Prototyping &middot; Executive pitch</p>
+      <div class="deck" data-dir="slides/sci" data-count="18" data-title="Willow &amp; Rowan pitch" data-pdf="files/sci-willow-rowan-pitch.pdf"></div>
+    </section>
+
+    <!-- ===== Synapto ===== -->
+    <section>
+      <p class="meta">Case competition &middot; London &middot; Team project</p>
+      <h3>Synapto: Partner Prioritization for an Embedded-Payments Startup</h3>
+      <p>
+        Synapto, a UK payments startup, needed to know which software platforms
+        to approach first with its embedded-payments product. We screened UK
+        online marketplaces against Synapto's requirements, scored the finalists,
+        and recommended YunoJuno, Vinterior, and Togather as priority targets.
+        I led the risk and mitigation analysis.
+      </p>
+      <p class="tags">Client consulting &middot; Market screening &middot; Scoring frameworks &middot; Risk analysis</p>
+      <div class="deck" data-dir="slides/synapto" data-count="24" data-title="Synapto final deck" data-pdf="files/synapto-final-deck.pdf"></div>
+    </section>
+
+    <!-- ===== Real estate ===== -->
+    <section>
+      <p class="meta">Data science &middot; Individual project</p>
+      <h3>Forecasting Regional US Home Prices</h3>
+      <p>
+        I built regression models to forecast median home sale prices five years
+        ahead for the four US Census regions, using US Census Bureau data. I
+        modeled median sale prices because they are not skewed by a few very
+        expensive homes and they reflect what buyers actually paid.
       </p>
       <img src="images/housing-regression.jpg" alt="Scatter plot of median home prices by region from 1988 to 2023 with linear regression trend lines">
-      <figcaption>My original linear regression model, trained on data from 1988 to 2023</figcaption>
+      <figcaption>Baseline linear regression trained on 1988&ndash;2023 data</figcaption>
       <p>
-        My first model, a linear regression trained on data going back to 1988,
-        badly underestimated 2024 prices. Prices have climbed much faster since
-        the 2008 recession, and the older data was dragging the trend line down.
-        When I retrained the model on only post-recession data (2011 onward), the
-        average error across the four regions dropped from 39.30% to 27.07%. The
-        chart below compares both models to the actual 2024 prices.
+        The baseline model, trained on data back to 1988, substantially
+        underestimated 2024 prices because growth accelerated after the 2008
+        recession. Retraining on post-recession data (2011 onward) reduced average
+        error across the four regions from <strong>39.3% to 27.1%</strong>. The
+        interactive chart below compares both models with actual 2024 prices
+        (hover over a bar for exact values).
       </p>
       <div id="chart"></div>
       <p>
-        The project also taught me the limits of a simple model. Linear
-        regression assumes steady growth, but housing markets are cyclical, the
-        data wasn't adjusted for inflation, and outside factors like employment,
-        housing inventory, and crises all play a role.
+        The project also clarified the limits of a linear approach: housing
+        markets are cyclical, the series was not inflation-adjusted, and drivers
+        such as employment and inventory sit outside the model. These are the
+        next variables I would add.
       </p>
-      <p><a href="files/real-estate-forecasting.pdf" target="_blank">View the full presentation (PDF)</a></p>
+      <p class="tags">Regression &middot; Forecasting &middot; Model evaluation &middot; D3.js</p>
+      <div class="deck" data-dir="slides/real-estate" data-count="14" data-title="Home price forecasting presentation" data-pdf="files/real-estate-forecasting.pdf"></div>
     </section>
 
+    <!-- ===== Market entry ===== -->
     <section>
-      <h3>Team Strategy and Consulting Projects</h3>
+      <p class="meta">Client consulting &middot; Team projects</p>
+      <h3>International Market Entry Strategies</h3>
       <p>
-        In my international business courses and through Northeastern Young
-        Entrepreneurs, I've worked on teams to help real companies make strategic
-        decisions. These projects combined market research, competitor analysis,
-        and financial reasoning:
+        Three engagements recommending where and how a company should expand,
+        each combining market research, competitor analysis, and financial
+        reasoning.
       </p>
       <ul>
-        <li><strong>Cerity Partners:</strong> compared India and Australia as
-          expansion markets for a US wealth management firm, and recommended
-          entering Australia by acquiring an established mid-sized firm.
-          <a href="files/cerity-partners-report.pdf" target="_blank">Read the report (PDF)</a></li>
-        <li><strong>Mangimi Leone:</strong> built a market entry strategy for a
-          Sicilian animal feed maker entering the UAE. We recommended launching
-          premium horse feed through a local distributor in Year 1, then using
-          that revenue to fund research and a pilot for scientifically formulated
-          camel feed in Year 2.
-          <a href="files/mangimi-leone-deck.pdf" target="_blank">View the deck</a> or
-          <a href="files/mangimi-leone-report.pdf" target="_blank">read the report</a> (PDFs)</li>
-        <li><strong>Pop Specs:</strong> pitched a US launch for a UK eyewear
-          brand, choosing Miami's Wynwood district over New York and Los Angeles
-          and modeling the price per pair needed to break even.
-          <a href="files/pop-specs-pitch-deck.pdf" target="_blank">View the pitch deck (PDF)</a></li>
-        <li><strong>Synapto (NYE Consulting Program):</strong> advised a UK
-          payments startup on which software platforms to pitch its embedded
-          payments product to. We screened UK marketplaces against Synapto's
-          requirements, scored the finalists, and recommended YunoJuno, Vinterior,
-          and Togather. I led the risks and mitigations section.
-          <a href="files/synapto-final-deck.pdf" target="_blank">View the final deck (PDF)</a></li>
+        <li><strong>Cerity Partners (wealth management), Nov 2024:</strong> led
+          the market entry analysis comparing India and Australia across
+          regulatory, competitive, and operational dimensions, and designed an
+          end-to-end entry plan (entry mode, staffing, localization). We
+          recommended entering Australia by acquiring an established mid-sized
+          firm and presented to executive stakeholders.
+          <a href="files/cerity-partners-report.pdf" target="_blank" rel="noopener">Report (PDF)</a></li>
+        <li><strong>Mangimi Leone (agribusiness), Sicily, Jul 2026:</strong>
+          delivered a UAE entry strategy for a Sicilian animal-feed producer and
+          presented it to a non-English-speaking client: launch premium horse feed
+          through a local distributor in Year 1, then reinvest that revenue in
+          R&amp;D and a pilot for camel feed, the long-term growth opportunity.
+          <a href="files/mangimi-leone-deck.pdf" target="_blank" rel="noopener">Deck</a> &middot;
+          <a href="files/mangimi-leone-report.pdf" target="_blank" rel="noopener">Report</a> (PDFs)</li>
+        <li><strong>Pop Specs (consumer retail), London:</strong> go-to-market
+          consulting project that pitched a US launch for
+          a UK eyewear brand, selecting Miami's Wynwood district over New York and
+          Los Angeles and modeling the price per pair required to break even.
+          <a href="files/pop-specs-pitch-deck.pdf" target="_blank" rel="noopener">Pitch deck (PDF)</a></li>
       </ul>
+      <p class="deck-label">Mangimi Leone: UAE entry deck</p>
+      <div class="deck" data-dir="slides/mangimi" data-count="16" data-title="Mangimi Leone deck" data-pdf="files/mangimi-leone-deck.pdf"></div>
+      <p class="deck-label">Pop Specs: US launch pitch</p>
+      <div class="deck" data-dir="slides/pop-specs" data-count="24" data-title="Pop Specs pitch deck" data-pdf="files/pop-specs-pitch-deck.pdf"></div>
+      <p class="tags">Market entry &middot; Competitive analysis &middot; Break-even modeling &middot; M&amp;A rationale</p>
     </section>
   </main>
 
@@ -97,5 +161,6 @@
   </footer>
 
   <script src="chart.js"></script>
+  <script src="slides.js"></script>
 </body>
 </html>
